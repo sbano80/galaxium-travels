@@ -19,9 +19,15 @@ export const UserIdentification = ({ isOpen, onClose, onSuccess }: UserIdentific
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!name.trim() || !email.trim()) {
       toast.error('Please fill in all fields');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      toast.error('Please enter a valid email address (e.g. user@domain.com)');
       return;
     }
 
